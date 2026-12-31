@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AgriFlow 🌾
 
-## Getting Started
+Full-stack agriculture & farm-product-processing platform — a marketplace and
+operations dashboard connecting Nigerian farms, processors, and buyers.
 
-First, run the development server:
+**Live demo:** https://agriflow-drab.vercel.app
+
+> ⚠️ This is a **demo build**. Data lives in memory (no database yet), so
+> anything you create resets on redeploy. See [Roadmap](#roadmap).
+
+---
+
+## Stack
+
+- **Next.js 16.4.5** (App Router, React Server Components) · **React 19.3.1** · **TypeScript 5.9** (`strict`)
+- **Tailwind CSS 4** — CSS-first `@theme`, OKLCH design tokens, no `tailwind.config` colors
+- **Radix UI** primitives wrapped in `components/ui/*` · **Lucide** icons · **Recharts** dashboards
+- **Zod** validation shared client/server
+- HMAC-signed stateless admin sessions (`lib/auth.ts`), no DB dependency
+- Design language: "Year 2036" holo-glass aesthetic, dark-first, reduced-motion aware
+
+## Features
+
+- **Marketplace & catalogue** — products with detail pages, unique imagery, ₦ pricing
+- **Farms directory** — farm profiles with detail pages
+- **Operations** — dashboard (Recharts), orders, inventory, processing, weather
+- **Content** — blog with per-post pages, pricing, about, FAQ, contact
+- **Auth** — login / register, HMAC session cookie, redirect-protected `/admin`
+- **Admin panel** — manage products, orders, farms, and messages
+- **API route handlers** — auth, products, orders, farms, contact, newsletter, quote
+- **Polish** — autoplay/swipe hero slider, loading skeletons, custom 404, `sitemap.ts` + `robots.ts`
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local   # optional locally; see Environment below
+pnpm dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build    # production build
+pnpm start    # serve the production build
+pnpm lint     # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+Copy `.env.example` to `.env.local`. All values are optional for local
+development (sensible dev defaults are used), but `SESSION_SECRET` is
+**required in production** — the app refuses to start without it.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable         | Required         | Purpose                                                        |
+| ---------------- | ---------------- | -------------------------------------------------------------- |
+| `SESSION_SECRET` | prod only        | Signs the admin session cookie. `openssl rand -base64 32`      |
+| `ADMIN_EMAIL`    | no               | Demo admin login (defaults to the public demo value)           |
+| `ADMIN_PASSWORD` | no               | Demo admin password (defaults to the public demo value)        |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`.env*` files are gitignored and never committed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Demo admin login
 
-## Deploy on Vercel
+The sign-in page displays these publicly — the admin panel is read-only demo data:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Email:** `admin@agriflow.com`
+- **Password:** `AgriFlow@2026`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Override them with `ADMIN_EMAIL` / `ADMIN_PASSWORD` to lock the panel to your account.
+
+## Deployment
+
+Deployed on Vercel. Set `SESSION_SECRET` in the project's environment
+variables, then:
+
+```bash
+vercel --prod
+```
+
+## Roadmap
+
+- [ ] Prisma + PostgreSQL (Neon) to replace the in-memory data layer
+- [ ] DB-backed users with bcrypt + opaque sessions, RBAC, audit log
+- [ ] CSRF protection, rate limiting, login lockout (per `CLAUDE.md`)
+- [ ] Vitest + Playwright coverage
