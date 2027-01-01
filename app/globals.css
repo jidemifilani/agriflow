@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* ── OKLCH Design Tokens ── */
-@theme inline {
+/* ── OKLCH Design Tokens ──
+   Not `inline`: utilities must read the variables at run time, or the light
+   and high-contrast overrides below never reach text-fg, bg-surface, etc. */
+@theme {
   /* Accent hue shifts with time-of-day (220→260), default 145 for agriculture green */
   --color-accent: oklch(0.65 0.19 var(--accent-h, 145));
   --color-accent-light: oklch(0.78 0.14 var(--accent-h, 145));
@@ -40,25 +42,35 @@
   --radius-xl: 2rem;
   --radius-full: 9999px;
 
-  /* Fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
   /* Easing */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
   --ease-spring: linear(0, 0.6 18%, 1.05 40%, 0.98 60%, 1);
 }
 
+/* Inlined so they resolve where next/font sets the variables. */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
 /* ── Light Mode ── */
 @media (prefers-color-scheme: light) {
   :root {
+    /* Darker than the dark-mode set so text keeps AA contrast on white */
+    --color-accent: oklch(0.48 0.15 var(--accent-h, 145));
+    --color-accent-light: oklch(0.54 0.16 var(--accent-h, 145));
+    --color-accent-dark: oklch(0.40 0.13 var(--accent-h, 145));
+    --color-success: oklch(0.47 0.13 150);
+    --color-warning: oklch(0.48 0.11 75);
+    --color-danger: oklch(0.50 0.20 25);
+    --color-info: oklch(0.47 0.13 240);
     --color-surface: oklch(0.98 0.005 260);
     --color-surface-raised: oklch(1 0 0);
     --color-surface-overlay: oklch(0.96 0.005 260);
     --color-fg: oklch(0.15 0.02 260);
     --color-fg-secondary: oklch(0.35 0.02 260);
-    --color-muted: oklch(0.55 0.02 260);
+    --color-muted: oklch(0.50 0.02 260);
     --color-border: oklch(0.88 0.01 260);
     --color-border-light: oklch(0.92 0.005 260);
     --color-glass: oklch(1 0 0 / 0.60);
@@ -73,11 +85,36 @@
 /* ── High Contrast ── */
 @media (prefers-contrast: more) {
   :root {
+    --color-fg: oklch(1 0 0);
+    --color-fg-secondary: oklch(0.95 0 0);
+    --color-muted: oklch(0.88 0 0);
+    --color-surface: oklch(0 0 0);
+    --color-border: oklch(0.85 0 0);
+    --color-glass: oklch(0 0 0 / 0.95);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: light) {
+  :root {
     --color-fg: oklch(0 0 0);
+    --color-fg-secondary: oklch(0.20 0 0);
+    --color-muted: oklch(0.30 0 0);
     --color-surface: oklch(1 0 0);
     --color-border: oklch(0 0 0);
     --color-glass: oklch(1 0 0 / 0.95);
   }
+}
+
+/* ── Always-dark regions ──
+   Text over a darkened photo keeps the dark tokens in every theme. */
+.on-dark {
+  --color-accent: oklch(0.65 0.19 var(--accent-h, 145));
+  --color-accent-light: oklch(0.78 0.14 var(--accent-h, 145));
+  --color-success: oklch(0.75 0.16 150);
+  --color-surface: oklch(0.16 0.02 260);
+  --color-fg: oklch(0.97 0.01 260);
+  --color-glass: oklch(1 0 0 / 0.12);
+  --color-glass-border: oklch(1 0 0 / 0.20);
+  --color-glass-hover: oklch(1 0 0 / 0.20);
 }
 
 /* ── Reduced Motion ── */
@@ -122,7 +159,8 @@ body {
 
 /* ── Holo Sheen ── */
 .layer-holo {
-  background: linear-gradient(
+  /* image only, so a surface colour underneath still shows */
+  background-image: linear-gradient(
     135deg,
     var(--color-holo-start),
     var(--color-holo-mid),

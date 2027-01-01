@@ -49,30 +49,27 @@ pnpm lint     # eslint
 ## Environment
 
 Copy `.env.example` to `.env.local`. All values are optional for local
-development (sensible dev defaults are used), but `SESSION_SECRET` is
-**required in production** — the app refuses to start without it.
+development (sensible dev defaults are used). In production the app refuses
+to start without `SESSION_SECRET`, and admin sign-in stays off until both
+`ADMIN_EMAIL` and `ADMIN_PASSWORD` are set.
 
 | Variable         | Required         | Purpose                                                        |
 | ---------------- | ---------------- | -------------------------------------------------------------- |
 | `SESSION_SECRET` | prod only        | Signs the admin session cookie. `openssl rand -base64 32`      |
-| `ADMIN_EMAIL`    | no               | Demo admin login (defaults to the public demo value)           |
-| `ADMIN_PASSWORD` | no               | Demo admin password (defaults to the public demo value)        |
+| `ADMIN_EMAIL`    | prod only        | Admin login                                                    |
+| `ADMIN_PASSWORD` | prod only        | Admin password; changing it signs everyone out                 |
 
 `.env*` files are gitignored and never committed.
 
-## Demo admin login
+## Admin login
 
-The sign-in page displays these publicly — the admin panel is read-only demo data:
-
-- **Email:** `admin@agriflow.com`
-- **Password:** `AgriFlow@2026`
-
-Override them with `ADMIN_EMAIL` / `ADMIN_PASSWORD` to lock the panel to your account.
+Production uses `ADMIN_EMAIL` / `ADMIN_PASSWORD` from the environment. A demo login
+that works only in local development is defined in `lib/auth.ts`.
 
 ## Deployment
 
-Deployed on Vercel. Set `SESSION_SECRET` in the project's environment
-variables, then:
+Deployed on Vercel. Set `SESSION_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in
+the project's environment variables, then:
 
 ```bash
 vercel --prod

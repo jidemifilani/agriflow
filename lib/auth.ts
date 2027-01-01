@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "crypto";
+import { createHash, createHmac, timingSafeEqual } from "crypto";
 
 // Demo auth — no database wired yet. In production this becomes a DB-backed
 // user lookup with bcrypt password verification and opaque DB sessions
@@ -6,8 +6,10 @@ import { createHmac, timingSafeEqual } from "crypto";
 //
 // Secrets come from the environment (see .env.example):
 //   SESSION_SECRET  – required in production; signs the session cookie.
-//   ADMIN_EMAIL     – demo admin login (defaults to the public demo value).
-//   ADMIN_PASSWORD  – demo admin password (defaults to the public demo value).
+//   ADMIN_EMAIL     – admin login; required in production.
+//   ADMIN_PASSWORD  – admin password; required in production.
+// Without both, production sign-in is switched off. The demo login below only
+// ever works in local development.
 
 const isProd = process.env.NODE_ENV === "production";
 
@@ -37,17 +39,18 @@ export interface SessionUser {
 }
 
 // Single demo admin account. Replace with a DB user table + bcrypt in prod.
-// Credentials are overridable via env; the defaults are the public demo login
-// shown on the sign-in page, so they are intentionally not secret.
 export const ADMIN_USER = {
-  email: process.env.ADMIN_EMAIL ?? "admin@agriflow.com",
-  password: process.env.ADMIN_PASSWORD ?? "AgriFlow@2026",
+  email: process.env.ADMIN_EMAIL || (isProd ? "" : "admin@agriflow.com"),
+  password: process.env.ADMIN_PASSWORD || (isProd ? "" : "AgriFlow@2026"),
   name: "Adaeze Okonkwo",
   role: "Administrator",
 };
 
 function sign(data: string): string {
-  return createHmac("sha256", SECRET).update(data).digest("base64url");
+  // The password is part of the key, so changing it signs everyone out.
+  return createHmac("sha256", `${SECRET}:${ADMIN_USER.password}`)
+    .update(data)
+    .digest("base64url");
 }
 
 export function createSessionToken(): string {
@@ -82,9 +85,17 @@ export function verifySessionToken(token?: string): SessionUser | null {
   }
 }
 
+function safeEqual(a: string, b: string): boolean {
+  const hash = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(hash(a), hash(b));
+}
+
 export function validateCredentials(email: string, password: string): boolean {
-  return (
-    email.trim().toLowerCase() === ADMIN_USER.email.trim().toLowerCase() &&
-    password === ADMIN_USER.password
+  if (!ADMIN_USER.email || !ADMIN_USER.password) return false;
+  const emailOk = safeEqual(
+    email.trim().toLowerCase(),
+    ADMIN_USER.email.trim().toLowerCase()
   );
+  const passwordOk = safeEqual(password, ADMIN_USER.password);
+  return emailOk && passwordOk;
 }

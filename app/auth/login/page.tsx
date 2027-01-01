@@ -4,13 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Sprout, Mail, Lock, Eye, EyeOff, Loader2, ArrowRight, KeyRound } from "lucide-react";
+import { Sprout, Mail, Lock, Eye, EyeOff, Loader2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
-
-const DEMO_EMAIL = "admin@agriflow.com";
-const DEMO_PASSWORD = "AgriFlow@2026";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -42,11 +39,6 @@ export default function LoginPage() {
     }
   }
 
-  function fillDemo() {
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASSWORD);
-  }
-
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
@@ -65,28 +57,6 @@ export default function LoginPage() {
 
         <Card holo className="p-8">
           <CardContent>
-            <div className="mb-6 rounded-[var(--radius-lg)] border border-accent/20 bg-accent/5 p-4">
-              <div className="flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-accent" strokeWidth={1.75} />
-                <p className="text-sm font-medium text-fg">Demo admin access</p>
-              </div>
-              <div className="mt-2 space-y-1 font-mono text-xs text-fg-secondary">
-                <p>
-                  <span className="text-muted">email:</span> {DEMO_EMAIL}
-                </p>
-                <p>
-                  <span className="text-muted">password:</span> {DEMO_PASSWORD}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={fillDemo}
-                className="mt-2 text-xs font-medium text-accent hover:underline cursor-pointer"
-              >
-                Fill demo credentials
-              </button>
-            </div>
-
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-fg">

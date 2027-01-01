@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/settings", "/notifications", "/api/", "/auth/"],
     },
-    sitemap: "https://agriflow.com/sitemap.xml",
+    sitemap: "https://agriflow-drab.vercel.app/sitemap.xml",
   };
 }

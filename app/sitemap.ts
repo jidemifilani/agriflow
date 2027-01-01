@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { products } from "@/lib/data";
 import { farms, blogPosts } from "@/lib/data-extended";
 
-const BASE_URL = "https://agriflow.com";
+const BASE_URL = "https://agriflow-drab.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

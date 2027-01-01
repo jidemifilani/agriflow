@@ -19,6 +19,8 @@ import { cn } from "@/lib/utils";
 
 interface Slide {
   image: string;
+  /** Keeps the subject in view when phones crop the sides */
+  focus: string;
   icon: LucideIcon;
   badge: string;
   title: string;
@@ -30,7 +32,8 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    image: "/images/hero-fields.jpg",
+    image: "/images/hero-maize.jpg",
+    focus: "object-[72%_center] lg:object-center",
     icon: Wheat,
     badge: "Trusted by 500+ Farms",
     title: "From Farm to",
@@ -41,7 +44,8 @@ const slides: Slide[] = [
     secondary: { href: "/processing", label: "Processing Services" },
   },
   {
-    image: "/images/hero-harvest.jpg",
+    image: "/images/hero-farm.jpg",
+    focus: "object-[72%_center] lg:object-center",
     icon: Tractor,
     badge: "Verified Network",
     title: "Partner With Nigeria's",
@@ -52,7 +56,8 @@ const slides: Slide[] = [
     secondary: { href: "/about", label: "Our Story" },
   },
   {
-    image: "/images/hero-market.jpg",
+    image: "/images/hero-produce.jpg",
+    focus: "object-[72%_center] lg:object-center",
     icon: ShoppingBasket,
     badge: "Fresh Daily",
     title: "Quality Produce,",
@@ -63,7 +68,8 @@ const slides: Slide[] = [
     secondary: { href: "/pricing", label: "See Pricing" },
   },
   {
-    image: "/images/hero-greenhouse.jpg",
+    image: "/images/hero-processing.jpg",
+    focus: "object-[88%_center] lg:object-center",
     icon: Factory,
     badge: "Full Service",
     title: "World-Class",
@@ -133,7 +139,7 @@ export function HeroSlider() {
 
   return (
     <section
-      className="relative isolate w-full overflow-hidden"
+      className="on-dark relative isolate w-full overflow-hidden"
       aria-roledescription="carousel"
       aria-label="AgriFlow highlights"
       onTouchStart={onTouchStart}
@@ -165,6 +171,7 @@ export function HeroSlider() {
                 sizes="100vw"
                 className={cn(
                   "object-cover transition-transform ease-linear",
+                  slide.focus,
                   active && !reduced ? "scale-105 duration-[7000ms]" : "scale-100"
                 )}
               />
@@ -237,8 +244,8 @@ export function HeroSlider() {
         <ChevronRight className="h-5 w-5" strokeWidth={1.75} />
       </button>
 
-      {/* Dots */}
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 lg:left-auto lg:right-8 lg:translate-x-0">
+      {/* Dots: kept above the stats cards, which overlap the bottom 4rem */}
+      <div className="absolute bottom-16 left-1/2 flex -translate-x-1/2 items-center lg:left-auto lg:right-8 lg:translate-x-0">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -248,11 +255,15 @@ export function HeroSlider() {
             }}
             aria-label={`Go to slide ${i + 1}`}
             aria-current={i === current}
-            className={cn(
-              "h-2 rounded-full transition-all duration-300 cursor-pointer",
-              i === current ? "w-8 bg-accent" : "w-2 bg-white/40 hover:bg-white/70"
-            )}
-          />
+            className="group flex h-11 w-11 cursor-pointer items-center justify-center"
+          >
+            <span
+              className={cn(
+                "h-2 rounded-full transition-all duration-300",
+                i === current ? "w-8 bg-accent" : "w-2 bg-white/60 group-hover:bg-white/90"
+              )}
+            />
+          </button>
         ))}
       </div>
     </section>

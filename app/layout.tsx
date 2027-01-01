@@ -12,7 +12,7 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://agriflow.com"),
+  metadataBase: new URL("https://agriflow-drab.vercel.app"),
   title: {
     default: "AgriFlow — Agriculture & Farm Product Processing",
     template: "%s | AgriFlow",
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     title: "AgriFlow — Agriculture & Farm Product Processing",
     description:
       "Connecting farms to processors. Fresh produce, transparent supply chains, and cutting-edge agricultural technology.",
-    images: [{ url: "/images/hero-fields.jpg", width: 1600, height: 900, alt: "AgriFlow" }],
+    images: [{ url: "/images/og-maize.jpg", width: 1200, height: 630, alt: "Maize field at sunrise" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "AgriFlow — Agriculture & Farm Product Processing",
     description:
       "Connecting farms to processors. Fresh produce, transparent supply chains, and cutting-edge agricultural technology.",
-    images: ["/images/hero-fields.jpg"],
+    images: ["/images/og-maize.jpg"],
   },
 };
 
